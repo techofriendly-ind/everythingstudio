@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything Studio — Photo Prints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:wght@600;700&amp;family=Caveat:wght@600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#00368d}a:hover{color:#002a6e}
+@keyframes sbMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.es-marquee{overflow:hidden;white-space:nowrap}
+.es-marquee-track{display:inline-flex;animation:sbMarquee 30s linear infinite;will-change:transform}
+.es-marquee-track span{padding:0 28px;display:inline-flex;align-items:center;gap:28px}
+.es-marquee-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:#38b6ff;display:inline-block}
+.es-marquee:hover .es-marquee-track{animation-play-state:paused}
+.es-burger{display:none}
+.es-header{position:relative;z-index:30}
+.es-top{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-weight:600;color:#0a2463;padding:6px 0;cursor:pointer;min-height:40px;line-height:1.2;white-space:nowrap;text-decoration:none;box-sizing:border-box}
+.es-menu{align-items:center}
+@media (min-width:750px){.es-menu{flex-wrap:nowrap!important}}
+.es-top:hover,.es-top[aria-expanded="true"]{color:#00368d}
+.es-top svg{transition:transform .2s ease}
+.es-top[aria-expanded="true"] svg{transform:rotate(180deg)}
+.es-mega{position:absolute;left:0;right:0;top:100%;background:#ffffff;border-top:1px solid #d6eafb;box-shadow:0 28px 44px rgba(0,40,110,.16);animation:sbDrop .22s ease both}
+.es-mega a{transition:color .15s ease}
+.es-mega a:hover{color:#00368d!important}
+.es-feat{transition:transform .25s ease}
+.es-feat:hover{transform:translateY(-4px)}
+.es-feat:hover .es-feat-art > span{transform:scale(1.05) rotate(-1deg)}
+.es-feat-art > span{transition:transform .35s ease}
+.es-mega-m{display:none}
+@media (max-width:749px){
+ .es-mega{display:none!important}
+ .es-menu.is-open .es-top{width:100%;justify-content:space-between;padding:14px 0;border-bottom:1px solid #d6eafb;font-size:16px}
+ .es-menu.is-open .es-mega-m{display:flex}
+}
+.es-drawer-top{display:none;justify-content:space-between;align-items:center;padding:0 0 14px;margin-bottom:4px;border-bottom:1px solid #d6eafb}
+.es-scrim{display:none}
+.es-search-on{background:#f5fbff!important}
+@keyframes sbSlide{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes sbFade{from{opacity:0}to{opacity:1}}
+.es-menu a{transition:color .2s ease}
+.es-menu a:hover{color:#00368d!important}
+@media (max-width:749px){
+ .es-burger{display:grid}
+ .es-search{order:5;flex-basis:100%!important}
+ .es-menu{display:none!important}
+ .es-menu.is-open{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;position:fixed;top:0;left:0;bottom:0;width:92vw!important;max-width:none!important;margin:0!important;background:#ffffff;z-index:50;box-sizing:border-box;gap:0!important;padding:14px 24px 28px!important;overflow-y:auto;box-shadow:12px 0 40px rgba(0,40,110,.25);animation:sbSlide .32s cubic-bezier(.2,.7,.2,1) both}
+ .es-menu.is-open .es-drawer-top{display:flex}
+ .es-scrim{display:block;position:fixed;inset:0;border:0;padding:0;background:rgba(0,40,110,.45);z-index:49;cursor:pointer;animation:sbFade .25s ease both}
+ .es-menu.is-open > a{padding:14px 0!important;border-bottom:1px solid #d6eafb;font-size:16px}
+ .es-hide-m{display:none!important}
+}
+@keyframes sbDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes sbUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sbIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.es-in{animation:sbIn .5s cubic-bezier(.2,.7,.2,1) both}
+.es-reveal{animation:sbUp .8s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.es-reveal{animation:sbUp linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}
+@keyframes sbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.es-float{animation:sbFloat 5s ease-in-out infinite}
+.es-float-2{animation:sbFloat 6s ease-in-out .8s infinite}
+.es-lift{transition:transform .25s ease,box-shadow .25s ease}
+.es-lift:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,40,110,.13)}
+.es-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.es-card:hover{border-color:#b9dcf7}
+.es-btn{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+.es-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 8px 18px rgba(0,54,141,.25)}
+.es-morph{transition:width .4s cubic-bezier(.2,.7,.2,1),height .4s cubic-bezier(.2,.7,.2,1),background-color .4s ease,border-radius .4s ease}
+@keyframes sbPopA{0%{transform:scale(.9);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes sbPopB{0%{transform:scale(.9);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.es-pop-a{display:inline-block;animation:sbPopA .4s ease}
+.es-pop-b{display:inline-block;animation:sbPopB .4s ease}
+/* Everything Studio look: logo circles, pill buttons, softer cards */
+h2.es-reveal::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.32em;border-radius:50%;background:#38b6ff;box-shadow:.28em .28em 0 -.06em #00368d;vertical-align:.06em}
+.es-lift:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 40px rgba(0,40,110,.14)}
+.es-btn:hover{box-shadow:0 10px 22px rgba(0,54,141,.28)}
+.es-marquee-track span::after{background:#00368d!important}
+@keyframes esSpin{to{transform:rotate(360deg)}}
+@keyframes esBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.04)}}
+.es-bob{animation:esBob 7s ease-in-out infinite}
+.es-bob-2{animation:esBob 9s ease-in-out 1.2s infinite}
+.es-rail-i{transition:transform .3s ease}
+.es-chip{transition:all .25s ease}
+@media (max-width:749px){
+ .es-rail{flex-direction:row!important;width:100%;overflow-x:auto;border-right:0!important;border-bottom:1px solid #d6eafb;justify-content:flex-start!important}
+ .es-stage{height:300px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+summary{cursor:pointer}
+@media (min-width:750px){.es-bar{flex-wrap:nowrap!important}.es-bar>.es-menu{min-width:0;overflow-x:auto;scrollbar-width:none}}
+@media (min-width:750px) and (max-width:1300px){.es-bar{gap:16px!important}.es-bar>.es-menu{gap:4px 14px!important}.es-bar>.es-menu .es-top{font-size:13.5px!important}}
+</style>
+<style>
+body{margin:0;background:#ffffff}
+</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+DC.define("CollectionPrints", [["div",{"style":"min-height: 100vh; background: #ffffff;"},[["dc-import",{"name":"Collection","category":"prints","hint-size":"100%,2600px"},[]]]]], {}, (function () {
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component;
+})());
+DC.define("Collection", [["div",{"style":"font-family: Red Hat Display, system-ui, sans-serif; color: #0a2463; background: #ffffff; min-height: 100vh;"},[["div",{"class":"es-marquee","role":"region","aria-label":"Announcements","style":"background: #eceff3; color: #00368d; font-size: 13px; font-weight: 500; padding: 9px 0;"},[["div",{"class":"es-marquee-track"},[["span",{},["Free shipping across India"]],["span",{},["See a free preview before we make it"]],["span",{},["Ready-to-ship gifts dispatched in 24 hours"]],["span",{},["Photo prints from ₹649"]],["span",{},["Corporate gifts: save up to 15% on 100+"]],["span",{},["GST invoice on every order"]],["span",{"aria-hidden":"true","style":"display: contents;"},[]],["span",{},["Free shipping across India"]],["span",{},["See a free preview before we make it"]],["span",{},["Ready-to-ship gifts dispatched in 24 hours"]],["span",{},["Photo prints from ₹649"]],["span",{},["Corporate gifts: save up to 15% on 100+"]],["span",{},["GST invoice on every order"]]]]]],["header",{"class":"es-header","onMouseLeave":"{{ closeMega }}","style":"border-bottom: 1px solid #d6eafb; background: #ffffff;"},[["div",{"class":"es-bar","style":"width: 94%; margin: 0 auto; padding: 12px 0; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;"},[["button",{"type":"button","class":"es-burger","onClick":"{{ toggleMenu }}","aria-label":"Menu","aria-expanded":"{{ menuOpen }}","style":"width: 44px; height: 44px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; place-items: center; flex: none;"},[["sc-if",{"value":"{{ menuOpen }}","hint-placeholder-val":"{{ false }}"},[["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"2","stroke-linecap":"round","aria-hidden":"true"},[["path",{"d":"M6 6l12 12M18 6L6 18"},[]]]]]],["sc-if",{"value":"{{ menuClosed }}","hint-placeholder-val":"{{ true }}"},[["svg",{"width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"2","stroke-linecap":"round","aria-hidden":"true"},[["path",{"d":"M4 7h16M4 12h16M4 17h16"},[]]]]]]]],["a",{"href":"index.html","aria-label":"Everything Studio home","style":"display: flex; align-items: center; height: 52px; flex: none;"},[["img",{"src":"assets/1d15778a36104a36441d7960b98408e7.png","alt":"Everything Studio","style":"display: block; height: 40px; width: auto;"},[]]]],["sc-if",{"value":"{{ menuOpen }}","hint-placeholder-val":"{{ false }}"},[["button",{"type":"button","class":"es-scrim","onClick":"{{ toggleMenu }}","aria-label":"Close menu"},[]]]],["nav",{"aria-label":"Main menu","class":"es-menu {{ menuCls }}","style":"display: flex; gap: 4px 20px; flex-wrap: wrap; flex: 1 1 auto; justify-content: center; font-size: 14.5px; font-weight: 600;"},[["div",{"class":"es-drawer-top"},[["img",{"src":"assets/1d15778a36104a36441d7960b98408e7.png","alt":"Everything Studio","style":"display: block; height: 32px; width: auto;"},[]],["button",{"type":"button","onClick":"{{ toggleMenu }}","aria-label":"Close menu","style":"width: 44px; height: 44px; border: 0; background: #eaf6ff; border-radius: 50%; cursor: pointer; display: grid; place-items: center;"},[["svg",{"width":"20","height":"20","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"2.2","stroke-linecap":"round","aria-hidden":"true"},[["path",{"d":"M6 6l12 12M18 6L6 18"},[]]]]]]]],["sc-for",{"list":"{{ megaItems }}","as":"m","hint-placeholder-count":"6"},[["sc-if",{"value":"{{ m.isLink }}","hint-placeholder-val":"{{ false }}"},[["a",{"href":"{{ m.href }}","class":"es-top","style":"{{ m.linkStyle }}"},["{{ m.label }}"]]]],["sc-if",{"value":"{{ m.hasPanel }}","hint-placeholder-val":"{{ true }}"},[["button",{"type":"button","class":"es-top","onClick":"{{ m.toggle }}","onMouseEnter":"{{ m.open }}","aria-expanded":"{{ m.isOpen }}","style":"font-size: 14.5px;"},["{{ m.label }}",["svg",{"width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2.4","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M6 9l6 6 6-6"},[]]]]]],["sc-if",{"value":"{{ m.isOpen }}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"es-mega-m","style":"flex-direction: column; gap: 14px; padding: 12px 0 18px; border-bottom: 1px solid #d6eafb;"},[["sc-for",{"list":"{{ m.mcols }}","as":"c","hint-placeholder-count":"3"},[["div",{"style":"display: flex; flex-direction: column; gap: 2px;"},[["span",{"style":"font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #46608f;"},["{{ c.t }}"]],["sc-for",{"list":"{{ c.links }}","as":"k","hint-placeholder-count":"3"},[["a",{"href":"{{ k.href }}","style":"color: #0a2463; text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 0;"},["{{ k.label }}"]]]]]]]],["sc-for",{"list":"{{ m.mfeat }}","as":"f","hint-placeholder-count":"1"},[["a",{"href":"{{ f.href }}","style":"text-decoration: none; color: #0a2463; display: flex; gap: 12px; align-items: center; background: #f5fbff; border-radius: 14px; padding: 10px;"},[["span",{"style":"width: 92px; height: 64px; flex: none; border-radius: 10px; background: #d4eeff; display: grid; place-items: center; overflow: hidden;"},[["span",{"style":"{{ f.plate }} width: 78px; height: 44px; gap: 1px;"},[["span",{"style":"{{ f.l1s }} font-size: 11px;"},["{{ f.l1 }}"]]]]]],["span",{"style":"display: flex; flex-direction: column; gap: 2px;"},[["span",{"style":"font-weight: 700; font-size: 14.5px;"},["{{ f.title }}"]],["span",{"style":"font-size: 13px; color: #46608f;"},["{{ f.sub }}"]]]]]]]]]]]]]]]]]],["nav",{"aria-label":"Account","style":"display: flex; gap: 6px; align-items: center; margin-left: auto;"},[["button",{"type":"button","class":"{{ searchBtnCls }}","onClick":"{{ toggleSearch }}","aria-label":"Search","aria-expanded":"{{ searchOpen }}","style":"width: 44px; height: 44px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; display: grid; place-items: center;"},[["svg",{"width":"22","height":"22","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"1.9","stroke-linecap":"round","aria-hidden":"true"},[["circle",{"cx":"11","cy":"11","r":"7"},[]],["path",{"d":"M20 20l-4-4"},[]]]]]],["button",{"type":"button","aria-label":"Account","style":"width: 44px; height: 44px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; display: grid; place-items: center;"},[["svg",{"width":"22","height":"22","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"1.8","stroke-linecap":"round","aria-hidden":"true"},[["circle",{"cx":"12","cy":"8","r":"4"},[]],["path",{"d":"M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"},[]]]]]],["button",{"type":"button","aria-label":"Cart","style":"width: 44px; height: 44px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; display: grid; place-items: center;"},[["svg",{"width":"22","height":"22","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M5 8h14l-1.2 12H6.2z"},[]],["path",{"d":"M9 8a3 3 0 0 1 6 0"},[]]]]]]]]]],["sc-if",{"value":"{{ searchOpen }}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"es-in","style":"width: 94%; margin: 0 auto; padding: 0 0 14px; display: flex; gap: 10px; align-items: center;"},[["label",{"for":"es-search2","style":"flex: 1 1 auto; display: flex; align-items: center; gap: 10px; border: 1.5px solid #00368d; border-radius: 999px; padding: 0 18px; height: 50px; background: #f5fbff; box-shadow: 0 0 0 4px #d4eeff;"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"#46608f","stroke-width":"2","stroke-linecap":"round","aria-hidden":"true"},[["circle",{"cx":"11","cy":"11","r":"7"},[]],["path",{"d":"M20 20l-4-4"},[]]]],["input",{"id":"es-search2","type":"search","autofocus":"","placeholder":"Search mugs, cushions, photo prints, corporate gifts…","style":"border: 0; background: transparent; outline: none; font: inherit; font-size: 16px; width: 100%; color: #0a2463;"},[]]]],["button",{"type":"button","onClick":"{{ toggleSearch }}","aria-label":"Close search","style":"width: 44px; height: 44px; border: 0; background: #eaf6ff; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex: none;"},[["svg",{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"#0a2463","stroke-width":"2.2","stroke-linecap":"round","aria-hidden":"true"},[["path",{"d":"M6 6l12 12M18 6L6 18"},[]]]]]]]]]],["sc-if",{"value":"{{ megaOpen }}","hint-placeholder-val":"{{ false }}"},[["div",{"class":"es-mega","role":"region","aria-label":"{{ megaTitle }}"},[["div",{"style":"max-width: 1240px; margin: 0 auto; padding: 28px 24px 32px; display: flex; gap: 40px; flex-wrap: wrap;"},[["div",{"style":"flex: 3 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px;"},[["sc-for",{"list":"{{ megaCols }}","as":"c","hint-placeholder-count":"3"},[["div",{"style":"display: flex; flex-direction: column; gap: 10px;"},[["span",{"style":"font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #46608f;"},["{{ c.t }}"]],["sc-for",{"list":"{{ c.links }}","as":"k","hint-placeholder-count":"4"},[["a",{"href":"{{ k.href }}","style":"color: #0a2463; text-decoration: none; font-size: 15px; font-weight: 500;"},["{{ k.label }}"]]]]]]]],["a",{"href":"{{ megaHref }}","style":"grid-column: 1 / -1; align-self: start; font-weight: 700; font-size: 14.5px; color: #00368d;"},["Shop all {{ megaTitle }}"]]]],["div",{"style":"flex: 2 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;"},[["sc-for",{"list":"{{ megaFeats }}","as":"f","hint-placeholder-count":"2"},[["a",{"href":"{{ f.href }}","class":"es-feat","style":"text-decoration: none; color: #0a2463; display: flex; flex-direction: column; gap: 8px;"},[["span",{"class":"es-feat-art","style":"{{ f.art }}"},[["span",{"style":"{{ f.plate }}"},[["sc-if",{"value":"{{ f.photo }}","hint-placeholder-val":"{{ false }}"},[["img",{"src":"{{ f.pimg }}","alt":"","style":"position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"},[]]]],["span",{"style":"{{ f.l1s }}"},["{{ f.l1 }}"]],["span",{"style":"{{ f.l2s }}"},["{{ f.l2 }}"]]]]]],["span",{"style":"font-weight: 700; font-size: 15px;"},["{{ f.title }}"]],["span",{"style":"font-size: 13.5px; color: #46608f; margin-top: -4px;"},["{{ f.sub }}"]]]]]]]]]]]]]]]],["section",{"style":"background: #f5fbff;"},[["div",{"style":"max-width: 1240px; margin: 0 auto; padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 10px;"},[["nav",{"aria-label":"Breadcrumb","style":"font-size: 13.5px; color: #46608f; display: flex; gap: 8px;"},[["a",{"href":"index.html","style":"color: #46608f;"},["Home"]],["span",{},["/"]],["span",{},["{{ title }}"]]]],["h1",{"class":"es-in","style":"margin: 0; font-family: Red Hat Display, sans-serif; font-weight: 800; font-size: 42px; letter-spacing: -0.02em; color: #0a2463;"},["{{ title }}"]],["p",{"style":"margin: 0; font-size: 16.5px; line-height: 1.55; color: #46608f; max-width: 700px;"},["{{ intro }}"]],["div",{"style":"display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;"},[["sc-for",{"list":"{{ chips }}","as":"c","hint-placeholder-count":"5"},[["button",{"type":"button","onClick":"{{ c.pick }}","style":"{{ c.style }}"},["{{ c.label }}"]]]]]]]]]],["div",{"style":"max-width: 1240px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;"},[["aside",{"aria-label":"Filters","style":"flex: 1 1 220px; max-width: 280px; display: flex; flex-direction: column; gap: 26px;"},[["div",{"style":"display: flex; flex-direction: column; gap: 8px;"},[["span",{"style":"font-family: Red Hat Display, sans-serif; font-weight: 700; font-size: 16px;"},["{{ facetLabel }}"]],["sc-for",{"list":"{{ facets }}","as":"m","hint-placeholder-count":"5"},[["button",{"type":"button","onClick":"{{ m.pick }}","style":"display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 6px 0; cursor: pointer; font: inherit; font-size: 15px; color: #0a2463; text-align: left; min-height: 36px;"},[["span",{"style":"{{ m.box }}"},[["sc-if",{"value":"{{ m.on }}","hint-placeholder-val":"{{ false }}"},[["svg",{"width":"12","height":"12","viewBox":"0 0 24 24","fill":"none","stroke":"#ffffff","stroke-width":"4","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},[["path",{"d":"M5 12l5 5 9-10"},[]]]]]]]],["span",{},["{{ m.label }}"]],["span",{"style":"color: #46608f; font-size: 13px;"},["{{ m.count }}"]]]]]]]],["div",{"style":"display: flex; flex-direction: column; gap: 8px;"},[["span",{"style":"font-family: Red Hat Display, sans-serif; font-weight: 700; font-size: 16px;"},["Price"]],["sc-for",{"list":"{{ prices }}","as":"p","hint-placeholder-count":"3"},[["button",{"type":"button","onClick":"{{ p.pick }}","style":"display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 6px 0; cursor: pointer; font: inherit; font-size: 15px; color: #0a2463; text-align: left; min-height: 36px;"},[["span",{"style":"{{ p.dot }}"},[]],["span",{},["{{ p.label }}"]]]]]]]],["div",{"style":"display: flex; flex-direction: column; gap: 8px;"},[["span",{"style":"font-family: Red Hat Display, sans-serif; font-weight: 700; font-size: 16px;"},["Sizes"]],["span",{"style":"font-size: 14.5px; color: #46608f; line-height: 1.7; white-space: pre-line;"},["{{ sizesText }}"]]]],["div",{"style":"background: #eaf6ff; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px;"},[["span",{"style":"font-family: Red Hat Display, sans-serif; font-weight: 700; font-size: 16px; color: #0a2463;"},["Need something custom?"]],["span",{"style":"font-size: 14px; line-height: 1.5; color: #46608f;"},["Bulk orders, new products or your own design: we quote within a day."]],["a",{"href":"index.html#custom","style":"font-weight: 700; font-size: 14.5px; color: #00368d;"},["Custom Orders"]]]]]],["section",{"aria-label":"Products","style":"flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px;"},[["div",{"style":"display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"},[["span",{"style":"font-size: 14.5px; color: #46608f;"},["{{ countText }}"]],["div",{"role":"group","aria-label":"Sort","style":"display: flex; gap: 6px; flex-wrap: wrap;"},[["sc-for",{"list":"{{ sorts }}","as":"o","hint-placeholder-count":"3"},[["button",{"type":"button","onClick":"{{ o.pick }}","style":"{{ o.style }}"},["{{ o.label }}"]]]]]]]],["div",{"style":"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;"},[["sc-for",{"list":"{{ items }}","as":"t","hint-placeholder-count":"9"},[["a",{"href":"{{ t.href }}","class":"es-lift es-in es-card","style":"text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 16px; border-radius: 20px; border: 1px solid #d6eafb; background: #ffffff; animation-delay: {{ t.delay }};"},[["div",{"style":"{{ t.stage }}"},[["sc-if",{"value":"{{ t.mug }}","hint-placeholder-val":"{{ false }}"},[["span",{"style":"{{ t.handle }}"},[]]]],["div",{"style":"{{ t.plate }}"},[["sc-if",{"value":"{{ t.photo }}","hint-placeholder-val":"{{ false }}"},[["img",{"src":"{{ t.pimg }}","alt":"","style":"position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"},[]]]],["sc-if",{"value":"{{ t.hasOver }}","hint-placeholder-val":"{{ false }}"},[["span",{"style":"{{ t.over }}"},[]]]],["span",{"style":"{{ t.l1style }}"},["{{ t.l1 }}"]],["span",{"style":"{{ t.l2style }}"},["{{ t.l2 }}"]]]],["sc-if",{"value":"{{ t.hasTag }}","hint-placeholder-val":"{{ false }}"},[["span",{"style":"position: absolute; top: 10px; left: 10px; background: #ffffff; color: #00368d; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;"},["{{ t.tag }}"]]]]]],["span",{"style":"display: flex; flex-direction: column; gap: 3px;"},[["span",{"style":"font-weight: 600; font-size: 15.5px;"},["{{ t.name }}"]],["span",{"style":"font-size: 14px; color: #46608f;"},["{{ t.mat }}"]],["span",{"style":"font-size: 15px; font-weight: 700; color: #0a2463;"},["From {{ t.price }}"]]]],["span",{"style":"align-self: flex-start; font-size: 14px; font-weight: 700; color: #00368d;"},["Personalise"]]]]]]]],["sc-if",{"value":"{{ empty }}","hint-placeholder-val":"{{ false }}"},[["div",{"style":"border: 1.5px dashed #b9dcf7; border-radius: 16px; padding: 28px; text-align: center; color: #46608f;"},["No products match these filters. Clear a filter to see more."]]]]]]]],["section",{"aria-label":"Questions","class":"es-reveal","style":"max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-wrap: wrap; gap: 28px;"},[["div",{"style":"flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px;"},[["h2",{"style":"margin: 0; font-family: Red Hat Display, sans-serif; font-weight: 800; font-size: 26px; color: #0a2463;"},["{{ aboutTitle }}"]],["p",{"style":"margin: 0; font-size: 15px; line-height: 1.6; color: #46608f;"},["{{ about }}"]]]],["div",{"style":"flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column;"},[["sc-for",{"list":"{{ faq }}","as":"f","hint-placeholder-count":"3"},[["details",{"style":"border-bottom: 1px solid #d6eafb; padding: 12px 0;"},[["summary",{"style":"font-weight: 600; font-size: 15.5px;"},["{{ f.q }}"]],["p",{"style":"margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: #46608f;"},["{{ f.a }}"]]]]]]]]]],["footer",{"style":"background: #f5fbff; border-top: 1px solid #d6eafb;"},[["div",{"style":"max-width: 1240px; margin: 0 auto; padding: 28px 24px; font-size: 13px; color: #46608f; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;"},[["span",{},["© 2026 Everything Studio · An Evenpack brand · ",["a",{"href":"https://evenpack.co","style":"color: #46608f;"},["evenpack.co"]]]],["span",{},["WhatsApp +91 98108 84245"]]]]]]]]], {"category": "gifting"}, (function () {
+
+const ES_ART = [{ label: 'Amsterdam', src: 'assets/fc864e9cc317955385836997ed6c1cf4.jpg' }, { label: 'Venice', src: 'assets/18c4b8b3cfe59cb287dbc773e74e9279.jpg' }, { label: 'Madhubani Fish', src: 'assets/f87383ed4a4ff0d9f19dd327bc99f7e3.jpg' }, { label: 'Dubrovnik', src: 'assets/e1db59cbce45ffb2487bb13b0767ef64.jpg' }, { label: 'Paris', src: 'assets/22a88537ed75f72cc6db9cde2325f676.jpg' }, { label: 'Madhubani Tree', src: 'assets/724e074d3e7f8c03dd5d82dcd49a6fd8.jpg' }, { label: 'Lisbon', src: 'assets/c73e9ea33e587fe5004c1c8fb8f4c16d.jpg' }, { label: 'Prague', src: 'assets/8b32ea299d1ce7b332f5222a9fd5b2f8.jpg' }, { label: 'Rome', src: 'assets/3da96025d832a1df76b47371b3a0c1df.jpg' }, { label: 'Edinburgh', src: 'assets/eb43113b63f6ffcba1a0d7183c048595.jpg' }];
+const esArt = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ES_ART[h % ES_ART.length].src; };
+class Component extends DCLogic {
+  plateImg(key, under, shape, shadow) {
+    const P = { 'acrylic': 'assets/eae6342399b672514cd3459753e998c2.webp', 'acrylic-rounded': 'assets/4944d6f07334d7cb2ca0949460bd518a.webp', 'acrylic-square': 'assets/ccbcfe9aade36a43a0eacc3b295d5b3a.webp', 'acrylic-oval': 'assets/e3acb1871086335a6d0eee33d359d2cd.webp', 'steel': 'assets/c43b089ffe1986a422ba5b628c3c26a4.webp', 'steel-rounded': 'assets/f4c349d09e7b95757ff0d3ca7b33f724.webp', 'gold': 'assets/36c4a47c8ae8704e08cace4883e6a7e8.webp', 'brass': 'assets/36fcfd1bd461a65f7146a5ecbe51d1bf.webp', 'brass-wood': 'assets/d9b209a311fdc43a6ad405928357ede3.webp', 'mahogany': 'assets/d5c979621a7008c2ce108b20f2162f1b.webp', 'walnut': 'assets/3a2cf132c39598ec80c173ebf928bc2b.webp', 'stone': 'assets/6021760876dffb855d8b3eb442673f23.webp' };
+    if (!key) return '';
+    let k = key;
+    if (k === 'acrylic' && (shape === 'oval' || shape === 'Oval')) k = 'acrylic-oval';
+    else if (k === 'acrylic' && shape === 'pill') k = 'acrylic-rounded';
+    else if (k === 'steel' && shape === 'pill') k = 'steel-rounded';
+    const own = k === 'acrylic-oval' || k === 'acrylic-rounded' || k === 'steel-rounded';
+    return ' background: ' + (under || 'transparent') + ' url(' + P[k] + ') center / 100% 100% no-repeat;' + (under ? ' background-blend-mode: multiply;' : '') + (own ? ' border-radius: 0;' : '') + ' box-shadow: none;' + (shadow ? ' filter: drop-shadow(0 18px 22px rgba(0,40,110,.28));' : ' filter: drop-shadow(0 6px 10px rgba(0,40,110,.2));');
+  }
+  megaMenu() {
+    const open = this.state.mega || null;
+    const DC = 'CollectionDecor.html', GF = 'Collection.html', CG = 'CollectionCorporate.html', PS = 'CollectionPersonal.html', PR = 'CollectionPrints.html', SG = 'CollectionSignage.html';
+    const L = (label, href) => ({ label, href });
+    const M = [
+      { id: 'dc', label: 'Home & Decor', href: DC, cols: [
+          { t: 'Wall', links: [L('Wall clocks', DC), L('Wall art & quotes', DC), L('Photo tiles', DC)] },
+          { t: 'Living', links: [L('Cushions', DC), L('Photo lamps', DC), L('Coasters', DC), L('Table frames', DC)] },
+          { t: 'Shop by type', links: [L('Ready to ship', DC), L('Personalise it', DC)] }],
+        feats: [
+          { title: 'Photo Wall Clock', sub: 'Your photo · from ₹799', href: 'ProductCushion.html', scene: '#eaf6ff', photo: true, round: true, fg: '#ffffff', l1: '', l2: '' },
+          { title: 'Quote Cushion', sub: 'Ready to ship · from ₹399', href: 'ProductCushion.html', scene: '#eef8ff', bg: '#eef8ff', fg: '#0a2463', l1: 'Home Sweet Home', l2: '16 x 16 IN', serif: true }] },
+      { id: 'gf', label: 'Gifting', href: GF, cols: [
+          { t: 'By gift', links: [L('Photo mugs', GF), L('Photo frames', GF), L('Keychains', GF), L('Hampers', GF)] },
+          { t: 'By occasion', links: [L('Birthday', GF), L('Anniversary', GF), L('Housewarming', GF), L('Festivals', GF)] },
+          { t: 'By person', links: [L('For her', GF), L('For him', GF), L('For parents', GF), L('For kids', GF)] }],
+        feats: [
+          { title: 'Magic Photo Mug', sub: 'Photo appears with hot tea · from ₹449', href: 'ProductMug.html', scene: '#eaf6ff', bg: '#0a2463', fg: '#38b6ff', l1: 'Pour to reveal', l2: '11 OZ MAGIC MUG' },
+          { title: 'Birthday Hamper', sub: 'Ready to ship · from ₹1,499', href: GF, scene: '#eef8ff', bg: '#38b6ff', fg: '#ffffff', l1: 'Happy Birthday', l2: 'GIFT HAMPER' }] },
+      { id: 'cg', label: 'Corporate Gifting', href: CG, cols: [
+          { t: 'Products', links: [L('Welcome kits', CG), L('Bottles & mugs', CG), L('Diaries & pens', CG), L('Desk accessories', CG)] },
+          { t: 'Occasions', links: [L('Employee onboarding', CG), L('Diwali & festive', CG), L('Client gifts', CG), L('Events & conferences', CG)] },
+          { t: 'Bulk', links: [L('Save up to 15%', CG), L('Get a quote', 'index.html#custom')] }],
+        feats: [
+          { title: 'Welcome Kit', sub: 'Diary, pen and bottle · from ₹999', href: 'ProductCorporate.html', scene: '#eaf6ff', bg: '#0a2463', fg: '#38b6ff', l1: 'ACME', l2: 'WELCOME ABOARD' },
+          { title: 'Steel Bottle with Logo', sub: '750 ml · from ₹499', href: 'ProductCorporate.html', scene: '#eaf6ff', img: 'steel', bg: '#dbe8f4', fg: '#0a2463', l1: 'ACME', l2: '750 ML' }] },
+      { id: 'ps', label: 'Personalisation', href: PS, cols: [
+          { t: 'Name gifts', links: [L('Name keychains', PS), L('Name frames', PS), L('Engraved plaques', PS)] },
+          { t: 'For', links: [L('Couples', PS), L('Kids & babies', PS), L('Pets', PS)] }],
+        feats: [
+          { title: 'Couple Name Frame', sub: 'From ₹599', href: 'Product.html', scene: '#eef8ff', bg: '#ffffff', fg: '#00368d', l1: 'Aman ♥ Riya', l2: 'EST. 2021', serif: true },
+          { title: 'Pet Portrait Mug', sub: 'From ₹349', href: 'ProductMug.html', scene: '#eaf6ff', photo: true, fg: '#ffffff', l1: 'Bruno', l2: '' }] },
+      { id: 'pr', label: 'Photo Prints', href: PR, cols: [
+          { t: 'Material', links: [L('Canvas', PR), L('Acrylic', PR), L('Metal', PR), L('Wood', PR), L('Framed', PR)] },
+          { t: 'Shape', links: [L('Rectangle', PR), L('Square', PR), L('Panoramic', PR), L('Round', PR), L('Hexagon', PR)] }],
+        feats: [
+          { title: 'Acrylic Photo Print', sub: 'Glossy, with stand-offs · from ₹1,199', href: 'Product.html', scene: '#eaf6ff', photo: true, img: 'acrylic', fg: '#ffffff', l1: 'Goa 2025', l2: '' },
+          { title: 'Metal Photo Print', sub: 'Brushed finish · from ₹1,249', href: 'Product.html', scene: '#eaf6ff', photo: true, img: 'steel', fg: '#ffffff', l1: 'Our first home', l2: '' }] },
+      { id: 'sg', label: 'Signage', href: SG, cols: [
+          { t: 'Signs', links: [L('House nameplates', SG), L('Office & shop signs', SG), L('Safety & info signs', SG)] },
+          { t: 'Made by', links: [L('Our sister brand Signs & Boards', 'https://signsandboards.com')] }],
+        feats: [
+          { title: 'House Nameplate', sub: 'Acrylic, steel, brass, wood · from ₹499', href: SG, scene: '#eef8ff', img: 'acrylic', under: '#0a2463', bg: '#0a2463', fg: '#38b6ff', l1: 'शर्मा निवास', l2: 'HOUSE NO. 42', dev: true },
+          { title: 'Cabin Name Plate', sub: 'From ₹549', href: SG, scene: '#eaf6ff', img: 'acrylic', under: '#ffffff', bg: '#ffffff', fg: '#0a2463', l1: 'Rahul Verma', l2: 'HEAD OF SALES' }] },
+      { id: 'cu', label: 'Custom Orders', href: 'index.html#custom', bulk: true }
+    ];
+    const featImg = f => f.img ? this.plateImg(f.img, f.under, 'rect', false) : '';
+    const feat = f => ({ title: f.title, sub: f.sub, href: f.href, photo: !!f.photo, pimg: esArt(f.title), l1: f.l1, l2: f.l2,
+      art: 'position: relative; height: 150px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: ' + f.scene + ';',
+      plate: 'position: relative; overflow: hidden; width: 78%; height: ' + (f.arch ? '96px' : '82px') + '; background: ' + (f.photo ? '#cdeaff' : f.bg) + '; border-radius: ' + (f.round ? '50%' : f.arch ? '60px 60px 8px 8px' : '8px') + ';' + (f.round ? ' width: 110px; height: 110px;' : '') + ' display: flex; flex-direction: column; align-items: center; justify-content: ' + (f.photo ? 'flex-end' : 'center') + '; gap: 3px; padding-bottom: ' + (f.photo ? '10px' : '0') + '; box-sizing: border-box; box-shadow: 0 12px 22px rgba(0,40,110,.22)' + (f.photo ? ', 0 0 0 3px #ffffff' : '') + ';' + featImg(f),
+      l1s: 'position: relative; color: ' + f.fg + '; line-height: 1.1; ' + (f.dev ? "font-family: 'Tiro Devanagari Hindi', serif; font-size: 22px;" : f.serif || f.photo ? "font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px;" : 'font-family: Red Hat Display, sans-serif; font-weight: 800; font-size: 17px;') + (f.photo ? ' text-shadow: 0 1px 6px rgba(0,0,0,.5);' : ''),
+      l2s: 'position: relative; color: ' + f.fg + '; opacity: .88; font-family: Red Hat Display, sans-serif; font-weight: 600; font-size: 8.5px; letter-spacing: .18em;' + (f.photo ? ' text-shadow: 0 1px 4px rgba(0,0,0,.5);' : '') });
+    const cur = M.find(m => m.id === open && !m.bulk);
+    return {
+      megaItems: M.map(m => ({ label: m.label, href: m.href, isLink: !!m.bulk, hasPanel: !m.bulk, isOpen: m.id === open,
+        linkStyle: 'color: #00368d;',
+        open: () => { if (this.state.mega !== m.id) this.setState({ mega: m.id }); },
+        toggle: () => this.setState({ mega: this.state.mega === m.id ? null : m.id }),
+        mcols: (m.cols || []).map(c => ({ t: c.t, links: c.links })), mfeat: m.feats ? [feat(m.feats[0])] : [] })),
+      megaOpen: !!cur,
+      megaTitle: cur ? cur.label : '', megaHref: cur ? cur.href : '',
+      megaCols: cur ? cur.cols : [], megaFeats: cur ? cur.feats.map(feat) : [],
+      closeMega: () => { if (this.state.mega) this.setState({ mega: null }); }
+    };
+  }
+  constructor(props) {
+    super(props);
+    this.state = { on: {}, chip: 'All', price: -1, sort: 'popular', menu: false };
+  }
+  data() {
+    const PP = 'Product.html', MG = 'ProductMug.html', CU = 'ProductCushion.html', CO = 'ProductCorporate.html', SB = 'https://signsandboards.com';
+    const R = 'Ready to ship', Z = 'Personalise';
+    const PROOF = { q: 'Will I see a preview before it is made?', a: 'Yes. Personalised items get a free preview on WhatsApp or email, and we make nothing until you approve it.' };
+    const SHIP = { q: 'How long does delivery take?', a: 'Ready-to-ship items leave within 24 hours. Personalised items leave 2–3 days after you approve the preview. Shipping is free across India.' };
+    let artN = 0;
+    const it = (o) => { if (o.l1 === 'ACME' || o.href === SB || o.mock === 'pen' || o.mock === 'bottle' || o.mock === 'diary') return o; const r = { ...o, photo: true, fg: '#ffffff', pimg: ES_ART[(artN++) % ES_ART.length].src }; if (o.type === R) { r.l1 = ''; r.l2 = ''; } return r; };
+    return {
+      gifting: {
+        title: 'Gifting', intro: 'Photo mugs, frames, keychains, lamps and hampers for every birthday, anniversary and festival. Pick a ready-to-ship gift or personalise one in minutes.',
+        chips: ['All', 'Mugs', 'Frames', 'Keepsakes', 'Lamps', 'Hampers'], sizesText: 'Mugs 11 oz and 15 oz\nFrames 6 x 8 to 12 x 16 in\nHampers small, medium, large',
+        aboutTitle: 'Gifts that feel personal', about: 'Add a photo, a name or a message and see it on the product before you order. Or choose a ready-to-ship gift that leaves within 24 hours.',
+        faq: [PROOF, { q: 'Can you gift wrap it?', a: 'Yes. Choose a gift box in the options, and add a message card at checkout.' }, SHIP],
+        items: [
+          it({ name: 'Photo Mug', type: Z, kind: 'Mugs', price: 299, mock: 'mug', photo: true, fg: '#ffffff', l1: 'Best Dad Ever', l2: '', stage: '#eaf6ff', href: MG, tag: 'Best seller', pop: 1 }),
+          it({ name: 'Magic Colour-changing Mug', type: Z, kind: 'Mugs', price: 449, mock: 'mug', body: '#0a2463', bg: '#0a2463', fg: '#38b6ff', l1: 'Pour to reveal', l2: '', stage: '#eaf6ff', href: MG, pop: 3 }),
+          it({ name: 'Couple Photo Frame', type: Z, kind: 'Frames', price: 599, mock: 'frame', photo: true, fg: '#ffffff', l1: 'Aman ♥ Riya', l2: '', stage: '#eef8ff', href: PP, pop: 2 }),
+          it({ name: 'Photo Keychain', type: Z, kind: 'Keepsakes', price: 199, mock: 'keychain', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, pop: 5 }),
+          it({ name: 'Photo Moon Lamp', type: Z, kind: 'Lamps', price: 999, mock: 'lamp', bg: '#eef8ff', fg: '#38b6ff', l1: 'Goodnight', l2: 'MYRA', hand: true, stage: '#0a2463', href: PP, tag: 'New', pop: 4 }),
+          it({ name: 'Best Dad Mug', type: R, kind: 'Mugs', price: 249, mock: 'mug', bg: '#ffffff', fg: '#0a2463', l1: 'Best Dad', l2: 'EVER', stage: '#eaf6ff', href: MG, pop: 6 }),
+          it({ name: 'Birthday Hamper', type: R, kind: 'Hampers', price: 1499, mock: 'box', bg: '#38b6ff', fg: '#ffffff', l1: 'Happy Birthday', l2: 'GIFT HAMPER', stage: '#eef8ff', href: PP, pop: 7 }),
+          it({ name: 'Rakhi Gift Box', type: R, kind: 'Hampers', price: 999, mock: 'box', bg: '#00368d', fg: '#eef8ff', l1: 'Happy Rakhi', l2: 'GIFT BOX', stage: '#eef8ff', href: PP, pop: 9 }),
+          it({ name: 'Anniversary Photo Tiles', type: Z, kind: 'Frames', price: 999, mock: 'tiles', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, pop: 8 })
+        ]
+      },
+      decor: {
+        title: 'Home & Decor', intro: 'Wall clocks, cushions, lamps, wall art and coasters, ready to ship or personalised with your photos and words.',
+        chips: ['All', 'Wall art', 'Clocks', 'Cushions', 'Lamps', 'Tableware'], sizesText: 'Cushions 12 to 18 in\nClocks 10 and 12 in\nWall art 8 x 8 to 30 x 40 in',
+        aboutTitle: 'Decor that tells your story', about: 'Mix ready-made art with personal pieces: a family cushion on the sofa, a photo clock in the hallway, your favourite trip on the wall.',
+        faq: [PROOF, { q: 'Will the colours match my photo?', a: 'We print with fade-resistant inks and check every file before printing. [Confirm ink details]' }, SHIP],
+        items: [
+          it({ name: 'Photo Wall Clock', type: Z, kind: 'Clocks', price: 799, mock: 'clock', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, tag: 'Best seller', pop: 1 }),
+          it({ name: 'Mandala Wall Clock', type: R, kind: 'Clocks', price: 699, mock: 'clock', bg: '#0a2463', fg: '#38b6ff', l1: '12', l2: '', stage: '#eaf6ff', href: PP, pop: 5 }),
+          it({ name: 'Photo Cushion', type: Z, kind: 'Cushions', price: 449, mock: 'cushion', photo: true, fg: '#ffffff', l1: 'The Mehtas', l2: '', stage: '#eef8ff', href: CU, pop: 2 }),
+          it({ name: 'Home Sweet Home Cushion', type: R, kind: 'Cushions', price: 399, mock: 'cushion', bg: '#eef8ff', fg: '#0a2463', l1: 'Home Sweet Home', l2: '', hand: true, stage: '#eef8ff', href: CU, pop: 3 }),
+          it({ name: 'Photo Moon Lamp', type: Z, kind: 'Lamps', price: 999, mock: 'lamp', bg: '#eef8ff', fg: '#38b6ff', l1: 'Our Home', l2: '', hand: true, stage: '#0a2463', href: PP, pop: 4 }),
+          it({ name: 'Botanical Art Set of 3', type: R, kind: 'Wall art', price: 1299, mock: 'tiles', bg: '#eef8ff', fg: '#00368d', l1: 'Leaf', l2: '', stage: '#f5fbff', href: PP, pop: 6 }),
+          it({ name: 'Family Name Wall Art', type: Z, kind: 'Wall art', price: 899, mock: 'print', bg: '#ffffff', fg: '#0a2463', l1: 'The Kapoors', l2: 'EST. 2012', serif: true, stage: '#eaf6ff', href: PP, pop: 7 }),
+          it({ name: 'Photo Coasters Set of 4', type: Z, kind: 'Tableware', price: 499, mock: 'coaster', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eef8ff', href: PP, pop: 8 }),
+          it({ name: 'Wooden Table Photo Frame', type: Z, kind: 'Tableware', price: 499, mock: 'frame', photo: true, wood: true, fg: '#ffffff', l1: '', l2: '', stage: '#eef8ff', href: PP, pop: 9 })
+        ]
+      },
+      corporate: {
+        title: 'Corporate Gifting', intro: 'Welcome kits, bottles, mugs, diaries and festive hampers with your logo. From 10 pieces, with up to 15% off on 100+ and one GST invoice.',
+        chips: ['All', 'Welcome kits', 'Drinkware', 'Stationery', 'Festive'], sizesText: '10, 25, 50 or 100+ pieces\nSave 5% on 25, 10% on 50, 15% on 100',
+        aboutTitle: 'Gifts your team and clients keep', about: 'Upload your logo, pick the products and see them branded before you order. For 250+ pieces or mixed kits, send a custom order and we reply within a day.',
+        faq: [{ q: 'What is the minimum order?', a: '10 pieces per product. Prices drop by 5% at 25, 10% at 50 and 15% at 100 pieces.' }, { q: 'Can you ship to many addresses?', a: 'Yes. Send us the address list with a custom order and we pack and ship each gift. [Confirm]' }, { q: 'Do you give a GST invoice?', a: 'Yes, one GST invoice for the whole order.' }],
+        items: [
+          it({ name: 'Employee Welcome Kit', type: Z, kind: 'Welcome kits', price: 999, mock: 'box', bg: '#0a2463', fg: '#38b6ff', l1: 'ACME', l2: 'WELCOME ABOARD', stage: '#eaf6ff', href: CO, tag: 'Best seller', pop: 1 }),
+          it({ name: 'Steel Bottle with Logo', type: Z, kind: 'Drinkware', price: 499, mock: 'bottle', img: 'steel', bg: '#dbe8f4', fg: '#0a2463', l1: 'ACME', l2: '', stage: '#eaf6ff', href: CO, pop: 2 }),
+          it({ name: 'Logo Coffee Mug', type: Z, kind: 'Drinkware', price: 299, mock: 'mug', bg: '#ffffff', fg: '#0a2463', l1: 'ACME', l2: '', stage: '#eaf6ff', href: CO, pop: 3 }),
+          it({ name: 'A5 Diary with Logo', type: Z, kind: 'Stationery', price: 399, mock: 'diary', bg: '#0a2463', fg: '#38b6ff', l1: 'ACME', l2: '2027', stage: '#eaf6ff', href: CO, pop: 4 }),
+          it({ name: 'Engraved Metal Pen', type: Z, kind: 'Stationery', price: 149, mock: 'pen', bg: '#0a2463', fg: '#38b6ff', l1: 'ACME', l2: '', stage: '#eaf6ff', href: CO, pop: 5 }),
+          it({ name: 'Diwali Hamper', type: R, kind: 'Festive', price: 1499, mock: 'box', bg: '#00368d', fg: '#eef8ff', l1: 'Happy Diwali', l2: 'FROM ALL OF US', stage: '#eef8ff', href: CO, tag: 'Festive', pop: 6 }),
+          it({ name: 'Desk Organiser with Logo', type: Z, kind: 'Stationery', price: 699, mock: 'box', bg: '#00368d', fg: '#eef8ff', l1: 'ACME', l2: 'DESK SET', stage: '#eef8ff', href: CO, pop: 7 }),
+          it({ name: 'Mug and Coaster Set', type: Z, kind: 'Drinkware', price: 449, mock: 'mug', bg: '#ffffff', fg: '#00368d', l1: 'ACME', l2: '', stage: '#eaf6ff', href: CO, pop: 8 })
+        ]
+      },
+      personal: {
+        title: 'Personalisation', intro: 'Names, dates and photos on keychains, frames, plaques, cushions and mugs, for couples, kids and pets.',
+        chips: ['All', 'Name gifts', 'Couples', 'Kids', 'Pets'], sizesText: 'Sizes vary by product',
+        aboutTitle: 'Make it theirs', about: 'Type a name in English and see it in Hindi, add a date or a photo, and pick a font. Every personalised item gets a free preview.',
+        faq: [PROOF, { q: 'Can I write in Hindi?', a: 'Yes. Type in English and turn on Hindi, or type in Hindi directly.' }, SHIP],
+        items: [
+          it({ name: 'Name Keychain', type: Z, kind: 'Name gifts', price: 199, mock: 'keychain', bg: '#00368d', fg: '#ffffff', l1: 'Riya', l2: '', hand: true, stage: '#eaf6ff', href: PP, pop: 1 }),
+          it({ name: 'Couple Name Frame', type: Z, kind: 'Couples', price: 599, mock: 'frame', bg: '#ffffff', fg: '#00368d', l1: 'Aman ♥ Riya', l2: 'EST. 2021', serif: true, stage: '#eef8ff', href: PP, tag: 'Best seller', pop: 2 }),
+          it({ name: 'Engraved Wooden Plaque', type: Z, kind: 'Name gifts', price: 699, mock: 'plate', img: 'walnut', bg: '#00368d', fg: '#eef8ff', l1: 'The Joshis', l2: 'HOME SINCE 2019', serif: true, stage: '#eef8ff', href: PP, pop: 3 }),
+          it({ name: 'Baby Birth Details Frame', type: Z, kind: 'Kids', price: 799, mock: 'frame', bg: '#eaf6ff', fg: '#00368d', l1: 'Myra', l2: '3.2 KG · 12 MAY', hand: true, stage: '#eaf6ff', href: PP, pop: 4 }),
+          it({ name: 'Kids Name Cushion', type: Z, kind: 'Kids', price: 449, mock: 'cushion', bg: '#38b6ff', fg: '#ffffff', l1: 'Aarav', l2: '', hand: true, stage: '#eaf6ff', href: CU, pop: 5 }),
+          it({ name: 'Pet Portrait Mug', type: Z, kind: 'Pets', price: 349, mock: 'mug', photo: true, fg: '#ffffff', l1: 'Bruno', l2: '', stage: '#eef8ff', href: MG, pop: 6 }),
+          it({ name: 'Pet Name Tag', type: Z, kind: 'Pets', price: 249, mock: 'keychain', img: 'gold', bg: '#38b6ff', fg: '#0a2463', l1: 'Bruno', l2: '', stage: '#eef8ff', href: PP, pop: 7 }),
+          it({ name: 'Couple Photo Mug Pair', type: Z, kind: 'Couples', price: 549, mock: 'mug', photo: true, fg: '#ffffff', l1: 'Mr & Mrs', l2: '', stage: '#eef8ff', href: MG, pop: 8 })
+        ]
+      },
+      prints: {
+        title: 'Photo Prints', intro: 'Your photos on canvas, acrylic, metal, wood or framed, in five shapes from 8 in up to 54 in.',
+        chips: ['All', 'Canvas', 'Acrylic', 'Metal', 'Wood', 'Framed'], sizesText: 'Rectangle 12 x 8 to 30 x 40 in\nSquare 8 x 8 to 30 x 30 in\nPanoramic 20 x 8 to 54 x 18 in\nRound and hexagon 8 to 24 in',
+        aboutTitle: 'Choosing a material', about: 'Canvas has a soft, matte look. Acrylic is glossy and deep. Metal is brushed and modern. Wood shows a natural grain. Framed prints come ready to hang.',
+        faq: [{ q: 'Is my photo good enough?', a: 'The editor warns you if the photo is too small for the size you pick, and we check it again in the preview.' }, PROOF, SHIP],
+        items: [
+          it({ name: 'Canvas Print', type: Z, kind: 'Canvas', price: 699, mock: 'print', photo: true, edge: true, fg: '#ffffff', l1: '', l2: '', stage: '#eef8ff', href: PP, tag: 'Best seller', pop: 1 }),
+          it({ name: 'Acrylic Photo Print', type: Z, kind: 'Acrylic', price: 1199, mock: 'print', photo: true, over: 'acrylic', fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, pop: 2 }),
+          it({ name: 'Metal Photo Print', type: Z, kind: 'Metal', price: 1249, mock: 'print', photo: true, over: 'steel', fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, pop: 3 }),
+          it({ name: 'Wood Photo Print', type: Z, kind: 'Wood', price: 999, mock: 'print', photo: true, over: 'walnut', fg: '#ffffff', l1: '', l2: '', stage: '#eef8ff', href: PP, pop: 4 }),
+          it({ name: 'Framed Photo Print', type: Z, kind: 'Framed', price: 1049, mock: 'frame', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, pop: 5 }),
+          it({ name: 'Round Acrylic Print', type: Z, kind: 'Acrylic', price: 1199, mock: 'clock', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, tag: 'New', pop: 6 }),
+          it({ name: 'Panoramic Canvas', type: Z, kind: 'Canvas', price: 1049, mock: 'pano', photo: true, edge: true, fg: '#ffffff', l1: '', l2: '', stage: '#eaf6ff', href: PP, pop: 7 }),
+          it({ name: 'Collage Canvas', type: Z, kind: 'Canvas', price: 899, mock: 'tiles', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eef8ff', href: PP, pop: 8 })
+        ]
+      },
+      signage: {
+        title: 'Signage', intro: 'House nameplates, office and shop signs and safety signs, made by our sister brand Signs & Boards with the same design tool.',
+        chips: ['All', 'Nameplates', 'Office', 'Safety'], sizesText: 'Nameplates 12 x 6 to 30 x 12 in\nOffice 8 x 3 to 36 x 12 in\nSafety A6 to A2',
+        aboutTitle: 'Signs by Signs & Boards', about: 'Our sister brand makes signs in acrylic, steel, gold, brass, wood and stone in our Delhi workshop. These links open signsandboards.com.',
+        faq: [PROOF, SHIP, { q: 'Why does it open another site?', a: 'Signs are made and sold by our sister brand Signs & Boards, with the same team and design tool.' }],
+        items: [
+          it({ name: 'House Nameplate', type: Z, kind: 'Nameplates', price: 499, mock: 'plate', img: 'acrylic', under: '#0a2463', bg: '#0a2463', fg: '#38b6ff', l1: 'शर्मा निवास', l2: 'HOUSE NO. 42', dev: true, stage: '#eef8ff', href: SB, pop: 1 }),
+          it({ name: 'Steel Nameplate', type: Z, kind: 'Nameplates', price: 749, mock: 'plate', img: 'steel', bg: '#dbe8f4', fg: '#0a2463', l1: 'B-204 · KAPOOR', l2: 'TOWER 3', stage: '#eaf6ff', href: SB, pop: 2 }),
+          it({ name: 'Gold Nameplate', type: Z, kind: 'Nameplates', price: 899, mock: 'plate', img: 'gold', bg: '#38b6ff', fg: '#0a2463', l1: 'Gill House', l2: 'EST. 1998', stage: '#eef8ff', href: SB, pop: 3 }),
+          it({ name: 'Cabin Name Plate', type: Z, kind: 'Office', price: 549, mock: 'plate', img: 'acrylic', under: '#ffffff', bg: '#ffffff', fg: '#0a2463', l1: 'Rahul Verma', l2: 'HEAD OF SALES', stage: '#eaf6ff', href: SB, pop: 4 }),
+          it({ name: 'Exit Sign', type: R, kind: 'Safety', price: 399, mock: 'plate', bg: '#00368d', fg: '#ffffff', l1: 'EXIT', l2: 'THIS WAY OUT', stage: '#eaf6ff', href: SB, pop: 5 }),
+          it({ name: 'Toilets Sign', type: R, kind: 'Safety', price: 399, mock: 'plate', bg: '#00368d', fg: '#ffffff', l1: 'TOILETS', l2: 'LADIES · GENTS', stage: '#eaf6ff', href: SB, pop: 6 })
+        ]
+      }
+    };
+  }
+  rs(n) { return '₹' + n.toLocaleString('en-IN'); }
+  renderVals() {
+    const cat = this.props.category || 'gifting';
+    const C = this.data()[cat] || this.data().gifting;
+    const st = this.state;
+    const facetKey = 'type';
+    const facetVals = ['Ready to ship', 'Personalise'].filter(v => C.items.some(t => t.type === v));
+    const any = Object.keys(st.on).some(k => st.on[k]);
+    const PR = [{ label: 'Under ₹500', lo: 0, hi: 499 }, { label: '₹500 – ₹999', lo: 500, hi: 999 }, { label: '₹1,000 and above', lo: 1000, hi: 1e9 }];
+    let list = C.items.filter(t => (!any || st.on[t[facetKey]]) && (st.chip === 'All' || t.kind === st.chip) && (st.price < 0 || (t.price >= PR[st.price].lo && t.price <= PR[st.price].hi)));
+    list = list.slice().sort((a, b) => st.sort === 'low' ? a.price - b.price : st.sort === 'high' ? b.price - a.price : a.pop - b.pop);
+    const OV = { acrylic: 'assets/eae6342399b672514cd3459753e998c2.webp', steel: 'assets/c43b089ffe1986a422ba5b628c3c26a4.webp', walnut: 'assets/3a2cf132c39598ec80c173ebf928bc2b.webp' };
+    const mockCss = t => {
+      const base = 'position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: ' + (t.photo ? 'flex-end' : 'center') + '; align-items: center; gap: 3px; text-align: center; box-sizing: border-box; padding: 0 8px ' + (t.photo ? '10px' : '0') + '; background: ' + (t.photo ? '#cdeaff' : (t.body || t.bg)) + ';';
+      const sh = ' box-shadow: 0 10px 20px rgba(0,40,110,.18);';
+      switch (t.mock) {
+        case 'mug': return base + ' width: 38%; height: 104px; border-radius: 8px 8px 22px 22px / 8px 8px 16px 16px;' + sh;
+        case 'cushion': return base + ' width: 54%; height: 118px; border-radius: 22px; box-shadow: 0 12px 22px rgba(0,40,110,.2), inset 0 0 22px rgba(0,0,0,.16);';
+        case 'clock': case 'lamp': return base + ' width: 118px; height: 118px; border-radius: 50%;' + (t.mock === 'lamp' ? ' box-shadow: 0 0 40px 8px rgba(56,182,255,.55);' : ' box-shadow: 0 10px 20px rgba(0,40,110,.2), 0 0 0 6px #0a2463;');
+        case 'frame': return base + ' width: 50%; height: 122px; border-radius: 3px; box-shadow: 0 10px 20px rgba(0,40,110,.2), 0 0 0 8px ' + (t.wood ? '#00368d' : '#00368d') + ', 0 0 0 10px #ffffff;';
+        case 'keychain': return base + ' width: 76px; height: 76px; border-radius: 50%; padding: 0;' + sh;
+        case 'coaster': return base + ' width: 96px; height: 96px; border-radius: 50%; box-shadow: 10px 8px 0 -2px #d4eeff, 0 10px 20px rgba(0,40,110,.18);';
+        case 'bottle': return base + ' width: 22%; height: 140px; border-radius: 26px 26px 14px 14px;' + sh;
+        case 'diary': return base + ' width: 40%; height: 130px; border-radius: 4px 10px 10px 4px; box-shadow: inset 10px 0 0 rgba(0,0,0,.25), 0 10px 20px rgba(0,40,110,.2);';
+        case 'pen': return base + ' width: 82%; height: 28px; border-radius: 14px; padding: 0;' + sh;
+        case 'box': return base + ' width: 62%; height: 100px; border-radius: 6px; box-shadow: inset 0 22px 0 rgba(255,255,255,.18), 0 10px 20px rgba(0,40,110,.2);';
+        case 'tiles': return base + ' width: 70%; height: 104px; border-radius: 2px; box-shadow: 0 10px 20px rgba(0,40,110,.18); outline: 3px solid #ffffff; outline-offset: -36px;';
+        case 'pano': return base + ' width: 86%; height: 66px; border-radius: 2px;' + sh + (t.edge ? ' outline: 3px solid #ffffff;' : '');
+        case 'plate': return base + ' width: 80%; height: 88px; border-radius: 8px;' + sh;
+        default: return base + ' width: 66%; height: 118px; border-radius: 3px;' + sh + (t.edge ? ' outline: 3px solid #ffffff;' : '');
+      }
+    };
+    const items = list.map(t => ({
+      delay: (list.indexOf(t) * 60) + 'ms', name: t.name, mat: t.type + ' · ' + t.kind, price: this.rs(t.price), href: t.href, l1: t.l1, l2: t.l2, photo: !!t.photo, pimg: t.pimg || esArt(t.name), hasTag: !!t.tag, tag: t.tag || '',
+      mug: t.mock === 'mug', handle: 'position: absolute; left: calc(69% - 4px); top: calc(50% - 30px); width: 30px; height: 58px; border: 9px solid ' + (t.body || t.bg || '#ffffff') + '; border-left: 0; border-radius: 0 30px 30px 0; box-sizing: border-box;',
+      hasOver: !!t.over, over: t.over ? 'position: absolute; inset: 0; pointer-events: none; background: url(' + OV[t.over] + ') center / 100% 100% no-repeat;' + (t.over === 'acrylic' ? ' opacity: .9;' : ' mix-blend-mode: multiply; opacity: .55;') : '',
+      stage: 'position: relative; height: 168px; border-radius: 14px; display: grid; place-items: center; background: ' + t.stage + ';',
+      plate: mockCss(t) + (t.img && !t.photo ? this.plateImg(t.img, t.under, 'rect', false) : ''),
+      l1style: 'position: relative; color: ' + t.fg + '; line-height: 1.1; ' + (t.dev ? "font-family: 'Tiro Devanagari Hindi', serif; font-size: 21px;" : t.hand ? "font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px;" : t.serif ? "font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px;" : 'font-family: Red Hat Display, sans-serif; font-weight: 800; font-size: ' + (t.mock === 'pen' ? 11 : (t.l1 || '').length > 12 ? 14 : 17) + 'px;') + (t.photo ? ' text-shadow: 0 1px 6px rgba(0,0,0,.5);' : ''),
+      l2style: 'position: relative; color: ' + t.fg + '; opacity: .88; font-family: Red Hat Display, sans-serif; font-weight: 600; font-size: 8.5px; letter-spacing: .16em;'
+    }));
+    const MENU = [
+      { id: 'nameplates', label: 'House Nameplates', href: 'Collection.html' }, { id: 'office', label: 'Office & Shop Signs', href: 'CollectionOffice.html' },
+      { id: 'safety', label: 'Safety & Info Signs', href: 'CollectionSafety.html' }, { id: 'canvas', label: 'Canvas Prints', href: 'CollectionCanvas.html' },
+      { id: 'acrylic', label: 'Shop by Material', href: 'CollectionAcrylic.html' }, { id: 'bulk', label: 'Custom & Bulk', href: 'index.html#custom' }
+    ];
+    const mo = st.menu;
+    return {
+      ...this.megaMenu(),
+      menuOpen: mo, menuClosed: !mo, menuCls: mo ? 'is-open' : '', toggleMenu: () => this.setState({ menu: !mo }), searchOpen: !!this.state.search, searchBtnCls: this.state.search ? 'es-search-on' : '', toggleSearch: () => this.setState({ search: !this.state.search }),
+      title: C.title, intro: C.intro, facetLabel: 'Type', sizesText: C.sizesText, aboutTitle: C.aboutTitle, about: C.about, faq: C.faq,
+      items, empty: items.length === 0, countText: items.length + (items.length === 1 ? ' product' : ' products'),
+      menu: MENU.map(m => ({ label: m.label, href: m.href, style: 'text-decoration: none; padding: 6px 0; ' + (m.id === cat ? 'color: #00368d; box-shadow: inset 0 -2px 0 #00368d;' : m.id === 'bulk' ? 'color: #00368d;' : 'color: #0a2463;') })),
+      facets: facetVals.map(v => ({ label: v, on: !!st.on[v], count: '(' + C.items.filter(t => t[facetKey] === v).length + ')',
+        box: 'width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; flex: none; ' + (st.on[v] ? 'background: #00368d; border: 1.5px solid #00368d;' : 'background: #fff; border: 1.5px solid #8fbbe6;'),
+        pick: () => this.setState({ on: Object.assign({}, st.on, { [v]: !st.on[v] }) }) })),
+      prices: PR.map((p, i) => ({ label: p.label, dot: 'width: 18px; height: 18px; border-radius: 50%; flex: none; box-sizing: border-box; ' + (st.price === i ? 'border: 6px solid #00368d;' : 'border: 1.5px solid #8fbbe6;'), pick: () => this.setState({ price: st.price === i ? -1 : i }) })),
+      chips: C.chips.map(c => ({ label: c, style: 'min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; ' + (c === st.chip ? 'background: #0a2463; color: #fff; border: 1.5px solid #0a2463;' : 'background: #fff; color: #0a2463; border: 1.5px solid #b9dcf7;'), pick: () => this.setState({ chip: c }) })),
+      sorts: [{ id: 'popular', label: 'Most popular' }, { id: 'low', label: 'Price: low to high' }, { id: 'high', label: 'Price: high to low' }].map(o => ({ label: o.label, style: 'min-height: 38px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600; ' + (o.id === st.sort ? 'background: #f5fbff; color: #00368d; border: 1.5px solid #00368d;' : 'background: #fff; color: #46608f; border: 1.5px solid #d6eafb;'), pick: () => this.setState({ sort: o.id }) }))
+    };
+  }
+}
+
+return Component;
+})());
+DC.mount("CollectionPrints", document.getElementById('app'));
+</script>
+</body>
+</html>
