@@ -26,6 +26,7 @@ a{color:#00368d}a:hover{color:#002a6e}
 .es-header{position:relative;z-index:30}
 .es-top{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-weight:600;color:#0a2463;padding:6px 0;cursor:pointer;min-height:40px;line-height:1.2;white-space:nowrap;text-decoration:none;box-sizing:border-box}
 .es-menu{align-items:center}
+@media (min-width:750px) and (max-width:1400px){.es-bar>.es-menu.es-menu{column-gap:10px!important}.es-bar>.es-menu.es-menu .es-top{font-size:13px!important}}
 @media (min-width:750px){.es-menu{flex-wrap:nowrap!important}}
 .es-top:hover,.es-top[aria-expanded="true"]{color:#00368d}
 .es-top svg{transition:transform .2s ease}
@@ -136,7 +137,7 @@ const esArt = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charC
 class Component extends DCLogic {
   megaMenu() {
     const open = this.state.mega || null;
-    const DC = 'CollectionDecor.html', GF = 'Collection.html', CG = 'CollectionCorporate.html', PS = 'CollectionPersonal.html', PR = 'CollectionPrints.html', SG = 'CollectionSignage.html';
+    const DC = 'CollectionDecor.html', GF = 'Collection.html', CG = 'CollectionCorporate.html', PS = 'CollectionPersonal.html', PR = 'CollectionPrints.html', SG = 'CollectionSignage.html', AP = 'CollectionApparel.html';
     const L = (label, href) => ({ label, href });
     const M = [
       { id: 'dc', label: 'Home & Decor', href: DC, cols: [
@@ -166,6 +167,12 @@ class Component extends DCLogic {
         feats: [
           { title: 'Couple Name Frame', sub: 'From ₹599', href: 'Product.html', scene: '#eef8ff', bg: '#ffffff', fg: '#00368d', l1: 'Aman ♥ Riya', l2: 'EST. 2021', serif: true },
           { title: 'Pet Portrait Mug', sub: 'From ₹349', href: 'ProductMug.html', scene: '#eaf6ff', photo: true, fg: '#ffffff', l1: 'Bruno', l2: '' }] },
+      { id: 'ap', label: 'Apparel', href: AP, cols: [
+          { t: 'Wear', links: [L('T-shirts', AP), L('Hoodies & sweatshirts', AP), L('Polo T-shirts', AP), L('Caps', AP)] },
+          { t: 'For', links: [L('Couples & family', AP), L('Kids', AP), L('Teams & events', AP), L('Company uniforms', AP)] }],
+        feats: [
+          { title: 'Name T-shirt', sub: 'Your name or words · from ₹399', href: AP, scene: '#eaf6ff', bg: '#ffffff', fg: '#0a2463', l1: 'Myra', l2: 'AGE 5', serif: true },
+          { title: 'Team Hoodie', sub: 'Printed or embroidered · from ₹1,199', href: AP, scene: '#eef8ff', bg: '#00368d', fg: '#38b6ff', l1: 'TEAM 26', l2: 'GOA TRIP' }] },
       { id: 'pr', label: 'Photo Prints', href: PR, cols: [
           { t: 'Material', links: [L('Canvas', PR), L('Acrylic', PR), L('Metal', PR), L('Wood', PR), L('Framed', PR)] },
           { t: 'Shape', links: [L('Rectangle', PR), L('Square', PR), L('Panoramic', PR), L('Round', PR), L('Hexagon', PR)] }],

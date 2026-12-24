@@ -23,6 +23,7 @@ a{color:#00368d}a:hover{color:#002a6e}
 .es-header{position:relative;z-index:30}
 .es-top{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-weight:600;color:#0a2463;padding:6px 0;cursor:pointer;min-height:40px;line-height:1.2;white-space:nowrap;text-decoration:none;box-sizing:border-box}
 .es-menu{align-items:center}
+@media (min-width:750px) and (max-width:1400px){.es-bar>.es-menu.es-menu{column-gap:10px!important}.es-bar>.es-menu.es-menu .es-top{font-size:13px!important}}
 @media (min-width:750px){.es-menu{flex-wrap:nowrap!important}}
 .es-top:hover,.es-top[aria-expanded="true"]{color:#00368d}
 .es-top svg{transition:transform .2s ease}
@@ -145,7 +146,7 @@ class Component extends DCLogic {
   }
   megaMenu() {
     const open = this.state.mega || null;
-    const DC = 'CollectionDecor.html', GF = 'Collection.html', CG = 'CollectionCorporate.html', PS = 'CollectionPersonal.html', PR = 'CollectionPrints.html', SG = 'CollectionSignage.html';
+    const DC = 'CollectionDecor.html', GF = 'Collection.html', CG = 'CollectionCorporate.html', PS = 'CollectionPersonal.html', PR = 'CollectionPrints.html', SG = 'CollectionSignage.html', AP = 'CollectionApparel.html';
     const L = (label, href) => ({ label, href });
     const M = [
       { id: 'dc', label: 'Home & Decor', href: DC, cols: [
@@ -175,6 +176,12 @@ class Component extends DCLogic {
         feats: [
           { title: 'Couple Name Frame', sub: 'From ₹599', href: 'Product.html', scene: '#eef8ff', bg: '#ffffff', fg: '#00368d', l1: 'Aman ♥ Riya', l2: 'EST. 2021', serif: true },
           { title: 'Pet Portrait Mug', sub: 'From ₹349', href: 'ProductMug.html', scene: '#eaf6ff', photo: true, fg: '#ffffff', l1: 'Bruno', l2: '' }] },
+      { id: 'ap', label: 'Apparel', href: AP, cols: [
+          { t: 'Wear', links: [L('T-shirts', AP), L('Hoodies & sweatshirts', AP), L('Polo T-shirts', AP), L('Caps', AP)] },
+          { t: 'For', links: [L('Couples & family', AP), L('Kids', AP), L('Teams & events', AP), L('Company uniforms', AP)] }],
+        feats: [
+          { title: 'Name T-shirt', sub: 'Your name or words · from ₹399', href: AP, scene: '#eaf6ff', bg: '#ffffff', fg: '#0a2463', l1: 'Myra', l2: 'AGE 5', serif: true },
+          { title: 'Team Hoodie', sub: 'Printed or embroidered · from ₹1,199', href: AP, scene: '#eef8ff', bg: '#00368d', fg: '#38b6ff', l1: 'TEAM 26', l2: 'GOA TRIP' }] },
       { id: 'pr', label: 'Photo Prints', href: PR, cols: [
           { t: 'Material', links: [L('Canvas', PR), L('Acrylic', PR), L('Metal', PR), L('Wood', PR), L('Framed', PR)] },
           { t: 'Shape', links: [L('Rectangle', PR), L('Square', PR), L('Panoramic', PR), L('Round', PR), L('Hexagon', PR)] }],
@@ -218,7 +225,7 @@ class Component extends DCLogic {
     const PROOF = { q: 'Will I see a preview before it is made?', a: 'Yes. Personalised items get a free preview on WhatsApp or email, and we make nothing until you approve it.' };
     const SHIP = { q: 'How long does delivery take?', a: 'Ready-to-ship items leave within 24 hours. Personalised items leave 2–3 days after you approve the preview. Shipping is free across India.' };
     let artN = 0;
-    const it = (o) => { if (o.l1 === 'ACME' || o.href === SB || o.mock === 'pen' || o.mock === 'bottle' || o.mock === 'diary') return o; const r = { ...o, photo: true, fg: '#ffffff', pimg: ES_ART[(artN++) % ES_ART.length].src }; if (o.type === R) { r.l1 = ''; r.l2 = ''; } return r; };
+    const it = (o) => { if (o.keep || o.l1 === 'ACME' || o.href === SB || o.mock === 'pen' || o.mock === 'bottle' || o.mock === 'diary') return o; const r = { ...o, photo: true, fg: '#ffffff', pimg: ES_ART[(artN++) % ES_ART.length].src }; if (o.type === R) { r.l1 = ''; r.l2 = ''; } return r; };
     return {
       gifting: {
         title: 'Gifting', intro: 'Photo mugs, frames, keychains, lamps and hampers for every birthday, anniversary and festival. Pick a ready-to-ship gift or personalise one in minutes.',
@@ -302,6 +309,23 @@ class Component extends DCLogic {
           it({ name: 'Collage Canvas', type: Z, kind: 'Canvas', price: 899, mock: 'tiles', photo: true, fg: '#ffffff', l1: '', l2: '', stage: '#eef8ff', href: PP, pop: 8 })
         ]
       },
+      apparel: {
+        title: 'Apparel', intro: 'T-shirts, hoodies, polos and caps printed with your names, words, photos or logo. For couples, families, kids, teams and company uniforms.',
+        chips: ['All', 'T-shirts', 'Hoodies', 'Polos', 'Caps'], sizesText: 'Adults XS to 3XL\nKids 2 to 14 years\nCaps one size, adjustable',
+        aboutTitle: 'Wear your words', about: 'Add a name, a line or your logo and see it on the garment before you order. Order one for yourself or a set for the whole group, with each person in their own size.',
+        faq: [PROOF, { q: 'Can I order different sizes in one order?', a: 'Yes. Pick the design once and add the sizes you need, from kids to 3XL.' }, { q: 'Do you print company logos in bulk?', a: 'Yes. Polos, hoodies and caps with your logo start from 10 pieces, printed or embroidered.' }],
+        items: [
+          it({ name: 'Name T-shirt', type: Z, kind: 'T-shirts', price: 449, mock: 'tee', keep: true, bg: '#ffffff', fg: '#0a2463', l1: 'AARAV', l2: 'EST. 2019', stage: '#eaf6ff', href: PP, tag: 'Best seller', pop: 1 }),
+          it({ name: 'Couple T-shirts (pair)', type: Z, kind: 'T-shirts', price: 899, mock: 'tee', keep: true, bg: '#0a2463', fg: '#38b6ff', l1: 'Mr ♥ Mrs', l2: 'SINCE 2021', serif: true, stage: '#eef8ff', href: PP, pop: 2 }),
+          it({ name: 'Family Trip T-shirt', type: Z, kind: 'T-shirts', price: 449, mock: 'tee', keep: true, bg: '#38b6ff', fg: '#0a2463', l1: 'GOA 2026', l2: 'FAMILY SQUAD', stage: '#eaf6ff', href: PP, pop: 3 }),
+          it({ name: 'Kids Name T-shirt', type: Z, kind: 'T-shirts', price: 399, mock: 'tee', keep: true, bg: '#ffffff', fg: '#00368d', l1: 'Myra', l2: 'AGE 5', hand: true, stage: '#eaf6ff', href: PP, tag: 'New', pop: 4 }),
+          it({ name: 'Custom Hoodie', type: Z, kind: 'Hoodies', price: 1199, mock: 'hoodie', keep: true, bg: '#00368d', fg: '#ffffff', l1: 'ROHAN', l2: 'CLASS OF 2026', stage: '#eaf6ff', href: PP, pop: 5 }),
+          it({ name: 'Logo Polo T-shirt', type: Z, kind: 'Polos', price: 549, mock: 'tee', keep: true, bg: '#ffffff', fg: '#0a2463', l1: 'ACME', l2: 'TEAM', stage: '#eef8ff', href: 'ProductCorporate.html', pop: 6 }),
+          it({ name: 'Embroidered Logo Cap', type: Z, kind: 'Caps', price: 349, mock: 'cap', keep: true, bg: '#0a2463', fg: '#38b6ff', l1: 'ACME', l2: '', stage: '#eaf6ff', href: 'ProductCorporate.html', pop: 7 }),
+          it({ name: 'Chai Lover T-shirt', type: R, kind: 'T-shirts', price: 399, mock: 'tee', keep: true, bg: '#ffffff', fg: '#00368d', l1: 'Chai Lover', l2: 'EST. ALWAYS', hand: true, stage: '#eef8ff', href: PP, pop: 8 }),
+          it({ name: 'Good Vibes Sweatshirt', type: R, kind: 'Hoodies', price: 899, mock: 'hoodie', keep: true, bg: '#38b6ff', fg: '#ffffff', l1: 'GOOD VIBES', l2: 'ONLY', stage: '#eaf6ff', href: PP, pop: 9 })
+        ]
+      },
       signage: {
         title: 'Signage', intro: 'House nameplates, office and shop signs and safety signs, made by our sister brand Signs & Boards with the same design tool.',
         chips: ['All', 'Nameplates', 'Office', 'Safety'], sizesText: 'Nameplates 12 x 6 to 30 x 12 in\nOffice 8 x 3 to 36 x 12 in\nSafety A6 to A2',
@@ -347,6 +371,9 @@ class Component extends DCLogic {
         case 'tiles': return base + ' width: 70%; height: 104px; border-radius: 2px; box-shadow: 0 10px 20px rgba(0,40,110,.18); outline: 3px solid #ffffff; outline-offset: -36px;';
         case 'pano': return base + ' width: 86%; height: 66px; border-radius: 2px;' + sh + (t.edge ? ' outline: 3px solid #ffffff;' : '');
         case 'plate': return base + ' width: 80%; height: 88px; border-radius: 8px;' + sh;
+        case 'tee': return base + ' width: 128px; height: 140px; padding: 26px 30px 0; justify-content: flex-start; border-radius: 0; clip-path: polygon(31% 0, 40% 5%, 60% 5%, 69% 0, 100% 15%, 92% 37%, 80% 32%, 80% 100%, 20% 100%, 20% 32%, 8% 37%, 0 15%); filter: drop-shadow(0 10px 14px rgba(0,40,110,.2));' + (t.bg === '#ffffff' ? ' outline: 1px solid #d6eafb;' : '');
+        case 'hoodie': return base + ' width: 136px; height: 140px; padding: 34px 32px 0; justify-content: flex-start; border-radius: 0; clip-path: polygon(34% 0, 50% 9%, 66% 0, 100% 16%, 94% 70%, 82% 68%, 82% 100%, 18% 100%, 18% 68%, 6% 70%, 0 16%);';
+        case 'cap': return base + ' width: 120px; height: 70px; border-radius: 70px 70px 6px 6px; padding: 0; box-shadow: 34px 10px 0 -26px ' + t.bg + ', 0 10px 18px rgba(0,40,110,.2);';
         default: return base + ' width: 66%; height: 118px; border-radius: 3px;' + sh + (t.edge ? ' outline: 3px solid #ffffff;' : '');
       }
     };
@@ -356,8 +383,8 @@ class Component extends DCLogic {
       hasOver: !!t.over, over: t.over ? 'position: absolute; inset: 0; pointer-events: none; background: url(' + OV[t.over] + ') center / 100% 100% no-repeat;' + (t.over === 'acrylic' ? ' opacity: .9;' : ' mix-blend-mode: multiply; opacity: .55;') : '',
       stage: 'position: relative; height: 168px; border-radius: 14px; display: grid; place-items: center; background: ' + t.stage + ';',
       plate: mockCss(t) + (t.img && !t.photo ? this.plateImg(t.img, t.under, 'rect', false) : ''),
-      l1style: 'position: relative; color: ' + t.fg + '; line-height: 1.1; ' + (t.dev ? "font-family: 'Tiro Devanagari Hindi', serif; font-size: 21px;" : t.hand ? "font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px;" : t.serif ? "font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px;" : 'font-family: Red Hat Display, sans-serif; font-weight: 800; font-size: ' + (t.mock === 'pen' ? 11 : (t.l1 || '').length > 12 ? 14 : 17) + 'px;') + (t.photo ? ' text-shadow: 0 1px 6px rgba(0,0,0,.5);' : ''),
-      l2style: 'position: relative; color: ' + t.fg + '; opacity: .88; font-family: Red Hat Display, sans-serif; font-weight: 600; font-size: 8.5px; letter-spacing: .16em;'
+      l1style: 'position: relative; color: ' + t.fg + '; line-height: 1.1; ' + (t.dev ? "font-family: 'Tiro Devanagari Hindi', serif; font-size: 21px;" : t.hand ? "font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px;" : t.serif ? "font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px;" : 'font-family: Red Hat Display, sans-serif; font-weight: 800; font-size: ' + (t.mock === 'pen' ? 11 : (t.l1 || '').length > 12 ? 14 : 17) + 'px;') + (t.photo ? ' text-shadow: 0 1px 6px rgba(0,0,0,.5);' : '') + (/^(tee|hoodie|cap)$/.test(t.mock) ? ' font-size: ' + (t.hand ? 19 : (t.l1 || '').length > 8 ? 11 : 14) + 'px; white-space: nowrap;' : ''),
+      l2style: 'position: relative; color: ' + t.fg + '; opacity: .88; font-family: Red Hat Display, sans-serif; font-weight: 600; font-size: 8.5px; letter-spacing: .16em;' + (/^(tee|hoodie|cap)$/.test(t.mock) ? ' font-size: 6.5px; letter-spacing: .14em; white-space: nowrap;' : '')
     }));
     const MENU = [
       { id: 'nameplates', label: 'House Nameplates', href: 'Collection.html' }, { id: 'office', label: 'Office & Shop Signs', href: 'CollectionOffice.html' },
