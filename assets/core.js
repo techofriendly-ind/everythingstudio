@@ -430,7 +430,7 @@ ES.CATS={all:['Everything','Every product we make, ready to buy or yours to pers
 /* real-looking product pictures: a studio scene of the blank product, with any design laid on it in the right light */
 (function(){
 'use strict';
-var ES=window.ES,KP=ES.A+'kit/',VQ='?v=7',lin=new Float32Array(256),sr=new Uint8Array(4097),i;
+var ES=window.ES,KP=ES.A+'kit/',VQ='?v=8',lin=new Float32Array(256),sr=new Uint8Array(4097),i;
 for(i=0;i<256;i++){var a=i/255;lin[i]=a<=.04045?a/12.92:Math.pow((a+.055)/1.055,2.4)}
 for(i=0;i<4097;i++){a=i/4096;sr[i]=Math.round(255*(a<=.0031308?a*12.92:1.055*Math.pow(a,1/2.4)-.055))}
 function cv(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h||w));return c}
@@ -470,7 +470,7 @@ function flat(bg,im,items,view,n,mask){var B=BG[bg],k=n/view,c=cv(n),x=c.getCont
    if(t.frame){var f=t.frame;pth(y,t.s,W,H,t.s==='round'?0:.04*u);y.fillStyle=lg(y,-W/2,-H/2,W/2,H/2,[[0,f[0]],[.5,f[1]],[1,f[2]]]);y.fill();var iw=W-2*e,ih=H-2*e;pth(y,t.s,W-e*.5,H-e*.5,0);y.strokeStyle='rgba(255,255,255,.28)';y.lineWidth=Math.max(1,e*.09);y.stroke();pth(y,t.s,iw,ih,0);y.fillStyle='#fff';y.fill()}
    if(t.clear){pth(y,t.s,w,h,rad);y.fillStyle='rgba(255,255,255,.40)';y.fill()}
    var m=(t.clear||0)*u;y.save();pth(y,t.s,w-2*m,h-2*m,Math.max(0,rad-m));y.clip();y.drawImage(t.art,-w/2+m,-h/2+m,w-2*m,h-2*m);
-   if(t.frame){y.shadowColor='rgba(0,0,0,.55)';y.shadowBlur=e*.8;y.shadowOffsetX=y.shadowOffsetY=e*.22;y.beginPath();y.rect(-W,-H,2*W,2*H);if(t.s==='round')y.ellipse(0,0,w/2,h/2,0,0,6.2832,true);else{y.moveTo(-w/2,-h/2);y.lineTo(-w/2,h/2);y.lineTo(w/2,h/2);y.lineTo(w/2,-h/2);y.closePath()}y.fillStyle='#000';y.fill()}
+   if(t.frame){y.shadowColor='rgba(0,0,0,.55)';y.shadowBlur=e*.8;y.shadowOffsetX=y.shadowOffsetY=e*.22;y.beginPath();y.rect(-W,-H,2*W,2*H);if(t.s==='round'){y.moveTo(w/2,0);y.ellipse(0,0,w/2,h/2,0,0,6.2832,true);y.closePath()}else{y.moveTo(-w/2,-h/2);y.lineTo(-w/2,h/2);y.lineTo(w/2,h/2);y.lineTo(w/2,-h/2);y.closePath()}y.fillStyle='#000';y.fill()}
    y.restore();
    if(t.gloss){y.save();pth(y,t.s,w,h,rad);y.clip();y.fillStyle=lg(y,-w/2,-h/2,w*.3,h*.5,[[0,'rgba(255,255,255,'+t.gloss+')'],[.42,'rgba(255,255,255,'+t.gloss*.32+')'],[.425,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,0)']]);y.fillRect(-w/2,-h/2,w,h);y.restore()}
    if(!t.frame){pth(y,t.s,w-1,h-1,rad);y.strokeStyle=lg(y,-w/2,-h/2,w/2,h/2,[[0,'rgba(255,255,255,'+(t.clear?.95:.55)+')'],[.5,'rgba(255,255,255,.06)'],[1,'rgba(0,0,0,'+(t.clear?.22:.28)+')']]);y.lineWidth=Math.max(1,u*(t.clear?.022:.014));y.stroke()}
@@ -505,7 +505,7 @@ function draw(b,m,ds,o){var n=o.n||480,k=b.k,d=ds[0],mk=o.mask,sel=o.sel||{},at=
  var wh=ES.wh(sel.Size||'24 x 16 in'),fw=wh[0],fh=/round/.test(sel.Size||'')?wh[0]:wh[1],mt=m.mat||'Canvas',mx=Math.max(fw,fh),small=o.bg?o.bg==='study':b.id==='frame'||mx<13,bg=small?'study':'living';B=BG[bg];if(m.ar&&Math.abs(fw/fh-m.ar)>.02){fw=mx*Math.min(1,m.ar);fh=mx*Math.min(1,1/m.ar)}
  var F=mt==='Framed';it=[{x:B.x,y:B.y,w:fw,h:fh,s:m.shape==='round'?'round':0,r:mt==='Acrylic'?.18:mt==='Metal'?.12:.03,art:at(0,1000*s*Math.min(1,fw/fh)+80,(1000*s*Math.min(1,fw/fh)+80)*fh/fw),frame:F?FR[m.frame||'Black']:null,fw:F?Math.max(.45,mx*.026):0,mat:0,gloss:mt==='Acrylic'?.30:mt==='Metal'?.16:F?.10:0,pins:mt==='Acrylic'&&m.shape!=='round',edge:mt==='Wood'?'#8a5a2e':null,th:mt==='Wood'?.22:0,depth:mt==='Metal'?.3:mt==='Canvas'?.62:F?.55:.5}];
  if(F){var mm=mx*.055;it[0].w=fw;it[0].h=fh;it[0].mat=0}
- var hf=o.room===.5;it.cx=B.x+(o.room?(bg==='study'?40:0):0);it.cy=B.y+(hf?(bg==='study'?150:190):o.room?214:mx*B.ppi*.10);return wall(bg,it,hf?(bg==='study'?860:960):o.room?1200:Math.max(bg==='living'?430:330,mx*B.ppi/.66))}
+ var hf=o.room===.5;it.cx=B.x+(o.room?(bg==='study'?40:0):0);it.cy=B.y+(hf?(bg==='study'?150:190):o.room?214:0);return wall(bg,it,hf?(bg==='study'?860:960):o.room?1200:Math.max(bg==='living'?430:330,mx*B.ppi/.66))}
 /* the varnish: same scene, only the raised gloss parts */
 ES.hasV=function(d){return d&&d.v!=null};
 ES.vimg=function(d){return ES.load(ES.A+'art/varnish.webp'+VQ).then(function(im){if(!im)return null;var c=d._v;if(c)return c;c=d._v=cv(im.width/7,im.height/4);c.getContext('2d').drawImage(im,(d.v%7)*c.width,Math.floor(d.v/7)*c.height,c.width,c.height,0,0,c.width,c.height);return c})};
